@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { onMounted, ref, watch } from 'vue'
+import GuiaRapido from './components/GuiaRapido.vue'
 import TabelaVirtual, { type DefColuna } from './components/TabelaVirtual.vue'
 import { useTabela } from './motor/useTabela'
 import { useFps } from './motor/useFps'
@@ -39,6 +40,11 @@ async function trocar(onde: 'worker' | 'principal') {
 }
 
 onMounted(t.iniciar)
+
+// O guia aparece na primeira visita; depois de fechado, só volta pelo botão "Como testar".
+const CHAVE_GUIA = '100k:guia-fechado'
+const guiaAberto = ref(localStorage.getItem(CHAVE_GUIA) !== '1')
+watch(guiaAberto, (aberto) => localStorage.setItem(CHAVE_GUIA, aberto ? '0' : '1'))
 </script>
 
 <template>
@@ -50,8 +56,13 @@ onMounted(t.iniciar)
         <p>Tabela virtual com filtro e ordenação fora da thread da interface.</p>
       </div>
     </div>
-    <a class="autor" href="https://joaopaulo.omniahub.com.br" target="_blank" rel="noopener">projeto de João Paulo ↗</a>
+    <div class="topo-direita">
+      <button v-if="!guiaAberto" class="como-testar" @click="guiaAberto = true">Como testar</button>
+      <a class="autor" href="https://joaopaulo.omniahub.com.br" target="_blank" rel="noopener">projeto de João Paulo ↗</a>
+    </div>
   </header>
+
+  <GuiaRapido v-if="guiaAberto" @fechar="guiaAberto = false" />
 
   <section class="painel">
     <div class="filtros">
@@ -142,6 +153,27 @@ onMounted(t.iniciar)
 </template>
 
 <style scoped>
+.topo-direita {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.como-testar {
+  border: 1px solid var(--linha);
+  background: var(--placa);
+  color: var(--texto);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.como-testar:hover {
+  border-color: var(--destaque);
+  color: var(--destaque);
+}
 .topo {
   display: flex;
   justify-content: space-between;
