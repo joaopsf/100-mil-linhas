@@ -1,0 +1,55 @@
+:root {
+  --fundo: #0f1216;
+  --placa: #161a20;
+  --placa-2: #1a1f26;
+  --linha: #2a313b;
+  --linha-suave: #20262e;
+  --texto: #e8eaed;
+  --texto-2: #b4bac3;
+  --texto-3: #7c8591;
+  --destaque: #3ddc84;
+  --destaque-suave: rgba(61, 220, 132, 0.1);
+  --perigo: #f05252;
+  --sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: var(--sans);
+  color: var(--texto);
+  background: var(--fundo);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+#app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+@media (max-width: 760px) {
+  #app {
+    height: auto;
+    min-height: 100vh;
+  }
+}
+button {
+  font: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--destaque);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
