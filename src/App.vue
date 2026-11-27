@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue'
 import GuiaRapido from './components/GuiaRapido.vue'
+import IconeTraco from './components/IconeTraco.vue'
 import TabelaVirtual, { type DefColuna } from './components/TabelaVirtual.vue'
 import { useTabela } from './motor/useTabela'
 import { useFps } from './motor/useFps'
@@ -57,7 +58,7 @@ watch(guiaAberto, (aberto) => localStorage.setItem(CHAVE_GUIA, aberto ? '0' : '1
       </div>
     </div>
     <div class="topo-direita">
-      <button v-if="!guiaAberto" class="como-testar" @click="guiaAberto = true">Como testar</button>
+      <button v-if="!guiaAberto" class="como-testar" @click="guiaAberto = true"><IconeTraco nome="ajuda" />Como testar</button>
       <a class="autor" href="https://joaopaulo.omniahub.com.br" target="_blank" rel="noopener">projeto de João Paulo ↗</a>
     </div>
   </header>
@@ -95,6 +96,7 @@ watch(guiaAberto, (aberto) => localStorage.setItem(CHAVE_GUIA, aberto ? '0' : '1
         :class="{ ligado: t.fonte.value.onde === 'worker' }"
         @click="trocar('worker')"
       >
+        <IconeTraco nome="worker" />
         Web Worker
       </button>
       <button
@@ -103,6 +105,7 @@ watch(guiaAberto, (aberto) => localStorage.setItem(CHAVE_GUIA, aberto ? '0' : '1
         :class="{ ligado: t.fonte.value.onde === 'principal', perigo: true }"
         @click="trocar('principal')"
       >
+        <IconeTraco nome="principal" />
         Thread principal
       </button>
     </div>
@@ -159,6 +162,9 @@ watch(guiaAberto, (aberto) => localStorage.setItem(CHAVE_GUIA, aberto ? '0' : '1
   gap: 1rem;
 }
 .como-testar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   border: 1px solid var(--linha);
   background: var(--placa);
   color: var(--texto);
@@ -286,6 +292,9 @@ select:focus {
   margin-right: 0.35rem;
 }
 .onde button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   height: 32px;
   padding: 0 0.8rem;
   border: 1px solid var(--linha);

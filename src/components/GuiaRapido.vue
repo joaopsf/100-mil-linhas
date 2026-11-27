@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import IconeTraco from './IconeTraco.vue'
 // Caixa "Teste em 1 minuto": diz pra quem chega pelo link o que o app faz e o que testar.
 // Fecha e lembra no aparelho; o botão "Como testar" do topo abre de novo.
 defineEmits<{ fechar: [] }>()
@@ -21,7 +22,7 @@ defineEmits<{ fechar: [] }>()
       </p>
     </div>
     <div class="acoes">
-      <button class="entendi" @click="$emit('fechar')">Entendi</button>
+      <button class="entendi" @click="$emit('fechar')"><IconeTraco nome="concluir" />Entendi</button>
       <button class="fechar" aria-label="Fechar o guia" @click="$emit('fechar')">×</button>
     </div>
   </section>
@@ -72,6 +73,9 @@ kbd {
   gap: 0.25rem;
 }
 .entendi {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   border: 0;
   background: var(--destaque);
   color: #06210f;
